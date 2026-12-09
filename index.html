@@ -13,15 +13,15 @@
     <aside class="flex flex-col h-screen sticky top-0 shrink-0 overflow-y-auto w-[25%] bg-green-500">
         <div id="title" class="flex flex-col border border-white bg-black h-30"><img
                 src="./imgs/floradesk_logo_no_background.png" alt="logo" class="w-auto h-50"></div>
-        <section class="flex flex-col h-full">
+        <section class="flex flex-col h-full text-white">
             <div>
                 <h2 id="titre-form" class="text-2xl text-white">Ajouter une plante</h2>
             </div>
-            <form class="bg-black flex flex-col mt-3 h-[80%] mx-3">
+            <form class="bg-black flex flex-col mt-3 h-[90%] mx-3">
                 <p class=" text-white">Nom:</p>
                 <div class="mt-2">
                     <input id="nom" required class="bg-white w-[90%] ml-4">
-                    <small class="erreur" id="err-nom"></small>
+                    <small class="erreur" id="err-nom" class="text-white"></small>
                 </div>
                 <p class="text-white mt-2">Nom Scientifique:</p>
                 <div class="mt-2">
@@ -47,22 +47,22 @@
                 <p class="text-white mt-2">Quantité:</p>
                 <div class="mt-2">
                     <input id="quantite" required class="bg-white w-[90%] ml-4">
-                    <small class="erreur" id="err-quantite"></small>
+                    <small class="erreur" id="err-quantite" class="text-white"></small>
                 </div>
                 <p class="text-white mt-2">Prix unitaire (DH):</p>
                 <div class="mt-2">
                     <input id="prix" required class="bg-white w-[90%] ml-4">
-                    <small class="erreur" id="err-prix"></small>
+                    <small class="erreur" id="err-prix" class="text-white"></small>
                 </div>
 
                 <p class="text-white mt-2">URL de l'image (optionnel)</p>
                 <div class="mt-2">
                     <input id="image" class="bg-white w-[90%] ml-4">
-                    <small class="erreur" id="err-image"></small>
+                    <small class="erreur" id="err-image" class="text-white"></small>
                 </div>
                 <div class="mt-2 text-white flex flex-col justify-center items-center">
                     <button id="btn-ajouter" type="button"
-                        class="border bg-green-500 text-white w-[50%]">Ajouter</button>
+                        class="border bg-green-500 text-white w-[50%] mt-3">Ajouter</button>
                 </div>
             </form>
         </section>
@@ -106,8 +106,7 @@
                 </datalist>
                 <button id="btn-meteo" type="button" class="bg-black w-[15%] mt-2 ml-2">Voir la météo</button>
             </div>
-            <p id="meteo-loader" class="cache mt-3 text-white">Chargement de la météo...</p>
-            <p id="meteo-erreur" class="erreur cache"></p>
+            
             <div id="meteo-resultat" class="cache mt-2 text-white">
                 <p>🌡️ Température : <strong id="meteo-temp"></strong></p>
                 <p>💨 Vent : <strong id="meteo-vent"></strong></p>

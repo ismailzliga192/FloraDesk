@@ -1,4 +1,4 @@
-import { GetPlants } from "./api.js";
+import { GetPlants ,meteoCity,meteoLitutude} from "./api.js";
 import { SearchPlants, FilterPlants, SortPlants } from "./search.js";
 
 GetPlants();
@@ -110,23 +110,10 @@ function AddPlants() {
     add.addEventListener('click', (event => {
 
         event.preventDefault();
-
-        const NewPlant = {
-            "id": data.plants.length + 1,
-            "name": nom.value,
-            "scientificName": Scnom.value,
-            "category": categorie.value,
-            "exposition": expo.value,
-            "watering": "Modéré",
-            "quantity": Number(Qte.value),
-            "price": Number(prix.value),
-            "image": img.value
-        }
-        data.plants.unshift(NewPlant);
-        plantss.innerHTML = " ";
-        localStorage.setItem('data', JSON.stringify(data));
-        DisplayPlants(JSON.parse(localStorage.getItem('data')).plants);
-        console.log(data.plants);
+       
+          validateform();
+       
+       
     }))
 }
 
@@ -253,7 +240,12 @@ function validateModal() {
    }
 }
 
-function validateAdd() {
+const ErrNom = document.getElementById('err-nom');
+const ErrQuantity = document.getElementById('err-quantite');
+const EppPrix = document.getElementById('err-prix');
+const ErrImage = document.getElementById('err-image');
+
+function validateform() {
     
     let Errname =true;
     let Quant = true;
@@ -263,31 +255,70 @@ function validateAdd() {
     if (!regexNom.test(nom.value.trim())) {
         
          Errname = false;
-        mErrNom.textContent = "Nom invalide (2 à 40 lettres).";
+        ErrNom.textContent = "Nom invalide (2 à 40 lettres).";
     } 
 
     if (!regexQuantite.test(Qte.value.trim())) {
-        mErrQte.textContent = "Quantité invalide (nombre entier).";
+        ErrQuantity.textContent = "Quantité invalide (nombre entier).";
         Quant = false;
     } 
 
     if (!regexPrix.test(prix.value.trim())) {
-        mErrPrix.textContent = "Prix invalide (ex : 25 ou 25.50).";
+         EppPrix.textContent = "Prix invalide (ex : 25 ou 25.50).";
         Val = false;
     } 
 
     if (!regexImage.test(img.value.trim())) {
-        mErrImage.textContent = "URL invalide (doit commencer par http).";
+        ErrImage.textContent = "URL invalide (doit commencer par http).";
         IMAGES = false;
     } 
 
    if (IMAGES === true && Errname === true && Quant ===true && Val === true){
+          
         
+           const NewPlant = {
+            "id": data.plants.length + 1,
+            "name": nom.value,
+            "scientificName": Scnom.value,
+            "category": categorie.value,
+            "exposition": expo.value,
+            "watering": "Modéré",
+            "quantity": Number(Qte.value),
+            "price": Number(prix.value),
+            "image": img.value
+        }
+      
+        data.plants.unshift(NewPlant);
+        plantss.innerHTML = " ";
+        localStorage.setItem('data', JSON.stringify(data));
+        DisplayPlants(JSON.parse(localStorage.getItem('data')).plants);
    }
 }
 
+ function meteoSearch(){
+    let ville = document.getElementById('ville');
+    let btnMeteo = document.getElementById('btn-meteo');
+    let meteoTemp = document.getElementById('meteo-temp');
+    let meteoVent = document.getElementById('meteo-vent');
+    let meteoPluie = document.getElementById('meteo-pluie');
+
+    btnMeteo.addEventListener('click',async(event)=>{
+        let citydata  = await meteoCity(ville.value);
+        let latitude = citydata.results[0].latitude
+        let longitude = citydata.results[0].longitude
+        let datalatitude = await meteoLitutude(latitude,longitude);
+        meteoTemp.textContent = datalatitude.current.temperature_2m;
+        meteoVent.textContent = datalatitude.current.wind_speed_10m;
+        meteoPluie.textContent = datalatitude.current.precipitation
 
 
+        console.log(datalatitude)
+        
+
+        
+             
+    })
+}
 
 FilterPlants();
 SearchPlants();
@@ -299,5 +330,6 @@ UpdateCard();
 reference();
 Stocks();
 DH();
-// validateModal();
+// validateform();
+meteoSearch();
 
